@@ -7,6 +7,7 @@
 
 import 'dart:io';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -25,12 +26,14 @@ void main() {
             AsyncValue.data(['todo1', 'todo2', 'todo3']),
           ),
         ],
-        child: const TodosView(),
+        child: MaterialApp(home: Scaffold(body: const TodosView())),
       ),
     );
 
     await tester.pumpAndSettle();
 
     expect(find.text('Todo: todo1'), findsOneWidget);
+    expect(find.text('Todo: todo2'), findsOneWidget);
+    expect(find.text('Todo: todo3'), findsOneWidget);
   });
 }

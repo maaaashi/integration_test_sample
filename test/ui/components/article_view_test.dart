@@ -32,10 +32,13 @@ void main() {
       ),
     );
 
+    // loadingが出ているのを確認し、
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
 
     await tester.pumpAndSettle();
 
+    // loadingが消えて、記事が表示されているのを確認する
+    expect(find.byType(CircularProgressIndicator), findsNothing);
     expect(find.text('article1'), findsOneWidget);
     expect(find.text('article2'), findsOneWidget);
     expect(find.text('article3'), findsOneWidget);
